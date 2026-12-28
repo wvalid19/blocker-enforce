@@ -63,12 +63,6 @@
         "#" + newNumber;
 
       async function launchPage() {
-        const newTab = window.open("about:blank", "_blank");
-
-        if (!newTab) {
-          alert("Please allow popups for this page.");
-          return;
-        }
 
         try {
           const response = await fetch("./3d.txt");
@@ -78,10 +72,7 @@
           }
 
           const html = await response.text();
-
-          newTab.document.open();
-          newTab.document.write(html);
-          newTab.document.close();
+          document.write(html);
 
         } catch (error) {
           newTab.close();
